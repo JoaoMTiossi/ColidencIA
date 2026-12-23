@@ -90,6 +90,11 @@ PORTAO_RESIDUO_TAU: float = float(os.getenv("PORTAO_RESIDUO_TAU", "0.82"))
 # marcas da RPI 2919 × RPI 2920): 11.845 -> 7.276 alertas com ela ligada.
 AFINIDADE_MERCADO_ATIVA: bool = os.getenv("AFINIDADE_MERCADO_ATIVA", "0").strip().lower() not in ("0", "false", "nao", "não", "")
 AFINIDADE_MERCADO_MINIMA: float = float(os.getenv("AFINIDADE_MERCADO_MINIMA", "0.35"))
+# Só reduz (padrão): a afinidade de mercado só pode TIRAR alertas (JOPITAM),
+# nunca aumentar a afinidade dada pela matriz de classes. No julgamento cego,
+# 27 de 30 pares que entravam quando ela também aumentava eram ruído (nome
+# fraco que passava pela regra inversa com afinidade 0,95).
+AFINIDADE_MERCADO_SO_REDUZ: bool = os.getenv("AFINIDADE_MERCADO_SO_REDUZ", "1").strip().lower() not in ("0", "false", "nao", "não", "")
 # Piso para itens da mesma classe com especificações em mercados distintos.
 AFINIDADE_MESMA_CLASSE_PISO: float = float(os.getenv("AFINIDADE_MESMA_CLASSE_PISO", "0.45"))
 

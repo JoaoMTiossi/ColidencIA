@@ -14,6 +14,7 @@ from functools import lru_cache
 from ..config import (
     AFINIDADE_MERCADO_ATIVA,
     AFINIDADE_MERCADO_MINIMA,
+    AFINIDADE_MERCADO_SO_REDUZ,
     AFINIDADE_MESMA_CLASSE_PISO,
     AFINIDADE_TRANSVERSAL,
     CLASSES_TRANSVERSAIS,
@@ -278,17 +279,19 @@ def camada3(
         # avaliem o mérito real do par.
         escapa_bypass = bool(par.get("bypass_classe")) or par.get("score_nucleo", 0.0) >= 0.92
         passaria_antes = score_spec >= THRESHOLD_ESPECIFICACAO or escapa_bypass
+        score_spec_antes = score_spec
 
         am = afinidade_especificacao(
             spec_a, ncl_a, spec_b, ncl_b, par.get("marca_base", ""), par.get("marca_rpi", ""),
         ) if usar_mercados else None
         if am is not None and am.confiavel:
-            score_spec = am.afinidade
+            af_m = am.afinidade
             if ncl_a == ncl_b:
-                score_spec = max(score_spec, AFINIDADE_MESMA_CLASSE_PISO)
-            if score_spec < AFINIDADE_MERCADO_MINIMA:
+                af_m = max(af_m, AFINIDADE_MESMA_CLASSE_PISO)
+            score_spec = min(score_spec, af_m) if AFINIDADE_MERCADO_SO_REDUZ else af_m
+            if af_m < AFINIDADE_MERCADO_MINIMA:
                 escapa_bypass = False
-        elif am is not None and am.mercados_a and am.mercados_b:
+        elif am is not None and am.mercados_a and am.mercados_b and not AFINIDADE_MERCADO_SO_REDUZ:
             # Leitura parcial: a especificação só pode somar evidência.
             score_spec = max(score_spec, am.afinidade)
 
@@ -305,6 +308,7 @@ def camada3(
         elif passaria_antes and descartados is not None:
             removido = dict(par)
             removido["score_spec"] = round(score_spec, 4)
+            removido["score_spec_antes"] = round(score_spec_antes, 4)
             removido["motivo_portao"] = f"sem afinidade de mercado: {descrever(am)}"
             descartados.append(removido)
 

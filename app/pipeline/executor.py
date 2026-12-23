@@ -161,7 +161,7 @@ def _processar_lote(
     # descartado aqui — o princípio da especialidade prevalece; alto renome
     # (art. 125 LPI) é exceção rara, avaliada manualmente fora do pipeline.
     if alertas_c1_raw:
-        alertas_c1 = camada3(alertas_c1_raw)
+        alertas_c1 = camada3(alertas_c1_raw, descartados=removidos_portao)
         for a in alertas_c1:
             a["camada_deteccao"] = 1  # camada3 sobrescreve; restaurar origem
             # A C3 refinou score_spec — re-derivar classificacao/nivel/score
@@ -186,10 +186,20 @@ def _processar_lote(
     candidatos_c2, _ = camada2(carteira, rpi_restante)
 
     # Camada 3 — Filtro de especificação
-    candidatos_c3 = camada3(candidatos_c2)
+    removidos_c3: list[dict] = []
+    candidatos_c3 = camada3(candidatos_c2, descartados=removidos_c3)
 
     # Camada 4 — Scoring composto (alertas C1 já têm score, bypassam C4)
     scored_c4 = camada4(candidatos_c3, descartados=removidos_portao)
+
+    # Auditoria da afinidade de mercado: só entram na aba os pares que a C3
+    # tirou e que, com a afinidade antiga, teriam virado alerta na C4.
+    if removidos_c3:
+        teriam = camada4(
+            [{**r, "score_spec": r.get("score_spec_antes", r.get("score_spec", 0.0))} for r in removidos_c3],
+            aplicar_portao=True,
+        )
+        removidos_portao.extend(teriam)
 
     # Pós-filtros PRÉ-IA — rodam antes da camada 5 para não gastar orçamento
     # com pares que seriam removidos no pós-processamento.

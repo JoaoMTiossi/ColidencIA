@@ -499,7 +499,7 @@ def _build_aba_resumo(
         ["Camada 2 (Fonético)", stats.get("camada2_count", 0)],
         ["Camada 3 (Especificação)", stats.get("camada3_count", 0)],
         ["Camada 4 (Scoring)", stats.get("camada4_count", 0)],
-        ["Removidos pelo portão de resíduo (termo comum)", stats.get("removidos_portao", 0)],
+        ["Removidos para auditoria (termo comum ou sem afinidade de mercado)", stats.get("removidos_portao", 0)],
     ]
 
     for row in resumo_data:

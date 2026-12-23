@@ -5,6 +5,7 @@ Hash lookup: se nomes normalizados são iguais → colidência automática.
 from __future__ import annotations
 
 from ..utils.normalizacao import normalizar_para_hash
+from ..config import AFINIDADE_MERCADO_SO_REDUZ
 from .especificacao import classes_afins
 
 
@@ -125,7 +126,7 @@ def reclassificar_pos_c3(alerta: dict) -> dict:
     if motivo not in ("nome_identico", "nucleo_identico"):
         return alerta
     spec = alerta.get("score_spec", 0.0)
-    if alerta.get("af_mercado_confiavel"):
+    if alerta.get("af_mercado_confiavel") and not AFINIDADE_MERCADO_SO_REDUZ:
         # Especificações legíveis: a afinidade de mercado decide, não a matriz.
         colidem = spec >= 0.60
     elif alerta.get("classes_colidem_flag"):
