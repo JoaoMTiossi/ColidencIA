@@ -131,7 +131,8 @@ async def _executar_async(
     filename = f"Colidencia_RPI{rpi_num}_{safe_date}_{execucao_id}.xlsx"
     path_xlsx = os.path.join(OUTPUT_DIR, filename)
     try:
-        gerar_xlsx(resultados, stats, path_xlsx)
+        gerar_xlsx(resultados, stats, path_xlsx,
+                   descartados_portao=output.get("descartados_portao"))
     except Exception as e:
         logger.warning("Falha ao gerar XLSX: %s", e)
         path_xlsx = ""

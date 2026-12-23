@@ -20,12 +20,14 @@ from ..config import (
     PESO_REGRA_INVERSA,
     PESO_SIMILARIDADE_NOME,
     PESO_TIPO_MARCA,
+    PORTAO_RESIDUO_ATIVO,
     THRESHOLD_SCORE_FINAL,
 )
 from ..utils.distintividade import match_distintivo
 from ..utils.metaphone_ptbr import metaphone_ptbr
 from ..utils.normalizacao import normalizar_base
 from .especificacao import _afinidade_classes, _afinidade_correlatas
+from .portao_residuo import avaliar_portao
 
 
 def _fator_distintividade(nucleo: str) -> float:
@@ -155,9 +157,20 @@ def _score_superficie_2d(s_sim: float, s_af: float) -> float:
     return min(1.0, 0.40 + 0.35 * s_sim + 0.25 * excesso)
 
 
-def camada4(candidatos: list[dict]) -> list[dict]:
+def camada4(
+    candidatos: list[dict],
+    descartados: list[dict] | None = None,
+    aplicar_portao: bool | None = None,
+) -> list[dict]:
     """
     Aplica scoring composto e filtra por THRESHOLD_SCORE_FINAL.
+
+    Por último roda o portão de resíduo (portao_residuo.avaliar_portao): o
+    par que passaria no score mas cujo único ponto em comum é termo que
+    nomeia o produto, nacionalidade ou UF sai do resultado. Se `descartados`
+    for uma lista, cada par removido pelo portão é anexado a ela com
+    "motivo_portao", para auditoria. `aplicar_portao=None` segue
+    PORTAO_RESIDUO_ATIVO.
 
     Score final = blend de:
       - SAW (pesos lineares sobre dimensões de similaridade e afinidade)
@@ -169,6 +182,7 @@ def camada4(candidatos: list[dict]) -> list[dict]:
     compensação indevida que o SAW puro permitia.
     """
     aprovados: list[dict] = []
+    usar_portao = PORTAO_RESIDUO_ATIVO if aplicar_portao is None else aplicar_portao
 
     for par in candidatos:
         s_nome = par.get("score_nome", 0.0)
@@ -406,6 +420,16 @@ def camada4(candidatos: list[dict]) -> list[dict]:
             score = max(score, threshold)
 
         if score >= threshold:
+            if usar_portao:
+                mantem, motivo = avaliar_portao(par)
+                if not mantem:
+                    if descartados is not None:
+                        removido = dict(par)
+                        removido["score_final"] = round(score, 4)
+                        removido["motivo_portao"] = motivo
+                        removido["camada_deteccao"] = par.get("camada_deteccao", 4)
+                        descartados.append(removido)
+                    continue
             updated = dict(par)
             updated["score_final"] = round(score, 4)
             updated["score_ri"] = round(score_ri, 4)

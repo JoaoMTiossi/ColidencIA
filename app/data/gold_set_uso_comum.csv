@@ -1,0 +1,44 @@
+id,marca_base,ncl_base,spec_base,marca_rpi,ncl_rpi,spec_rpi,colide,fonte,tipo,nota
+M05,CLÍNICA ORTOPÉDICA DO RIO DE JANEIRO,44,Serviços médicos; clínica médica; ortopedia,HOSPITAL DAS CLÍNICAS DO RIO DE JANEIRO,44,Serviços médicos; serviços hospitalares,N,Manual 5.11,manual,
+M07,PLANTUR,39,Organização de excursões; organização de cruzeiros [viagens]; reservas para viagens,TURPLAN,39,Visitas turísticas; serviços de guia de turismo; agência de viagem,N,Manual 5.11,manual,
+M11,BRASIL TELECOM,38,Serviços de telecomunicação,OI TELECOM,38,Serviços de comunicação; telecomunicações,N,Manual 5.11,manual,
+M13,HOTEL SÃO PAULO,43,Serviços de hotelaria; hospedagem,RESORT ESTADO DE SÃO PAULO,43,Serviços de hotelaria; resort; hospedagem,N,Manual 2017 p.107,manual,
+M19,LATICÍNIOS TIA MATILDA,29,Leite; queijo; laticínios,MATHILDA SPICY,30,Condimentos; molhos [condimentos]; temperos,N,Manual 2017 p.75,manual,
+M20b,LINE T,25,Vestuário; roupas,LINE K,25,Vestuário; roupas,N,Manual 5.9.6,manual,
+M21,BONE,42,Serviços de arquitetura; projetos arquitetônicos,CONE,42,Serviços de arquitetura; projetos de arquitetura,N,Manual 2017 p.75,manual,
+M22,FUNCHICÓLIC,30,Chás; infusões de ervas com funcho,FUNCHICÓREA,30,Chás; infusões de ervas com funcho,N,CGREC 2021,decisao_inpi,radical FUNCHI desgastado: exige DF por classe
+M24,MC DONALD'S,43,Serviços de restaurante; lanchonete,MC KENNA,43,Serviços de restaurante; lanchonete,N,CGREC 2015,decisao_inpi,MC é desgastado em alimentação: exige DF por classe
+M28,SÃO PAULO FASHION WEEK,41,Organização de eventos de moda; desfiles de moda,GRAMADO FASHION WEEK,41,Organização de eventos de moda; desfiles de moda,N,CGREC 2011,decisao_inpi,FASHION WEEK é desgastado no segmento: exige frequência de termos no registro (DF por classe)
+M30,DIAMANTE NEGRO,30,Chocolates; bombons,BLACK DIAMOND,34,Cigarros; tabaco,N,CGREC 2017,decisao_inpi,
+M31,ELLE,3,Cosméticos; perfumes; maquiagem,ELLE ELLA,3,Cosméticos; produtos para cabelos,N,STJ REsp 1.819.060/RJ,stj,
+M32,EBONY,3,Cosméticos; produtos para cabelos,ÉBANO & MARFIM,3,Cosméticos; produtos para cabelos,N,STJ REsp 1.166.498/RJ,stj,
+M33,BOM BRIL,3,Esponjas de lã de aço; produtos de limpeza,SANYBRIL,3,Produtos de limpeza; detergentes,N,STJ REsp 1.582.179/PR,stj,
+M34,BOMBRIL,3,Produtos de limpeza; esponjas de lã de aço,TECBRIL,3,Produtos de limpeza para automóveis; cera automotiva,N,STJ REsp 1.336.164/SP,stj,
+M36,COLORÊ,30,Sorvetes; picolés,YOPA COLORES,30,Sorvetes; picolés,N,STJ REsp 1.924.788,stj,
+M37,SALINAS,33,Cachaça; aguardente,SALINÍSSIMA,33,Cachaça; aguardente,N,STJ AgInt AREsp 1.516.110/MG,stj,
+M39,AFIX,1,Adesivos para uso industrial; colas,AKFIX,1,Adesivos para uso industrial; selantes,N,TRF-2 2022,trf2,FIX diluído em adesivos: exige DF por classe
+M41,FEIJU GOURMET,43,Serviços de restaurante; feijoada,FEIJU GOIÂNIA,43,Serviços de restaurante; bufê; eventos,N,TJGO 2025,tj,
+M06,MAX BRASIL,12,Turbinas de avião,MAXXI BRAZIL,12,Turbinas e componentes para aeronaves,S,Manual 5.11,manual,
+M10,BRASIL TELECOM,38,Serviços de telecomunicação,CLARO BRASIL TELECOM,38,Serviços de telecomunicação,S,Manual 5.11,manual,
+M12,COURO & CIA,25,Vestuário de couro; jaquetas de couro,COMENDADOR COURO & CIA,25,Vestuário de couro; roupas,S,Manual 5.11,manual,
+M14,FACULDADE DE PINDAMONHANGABA,41,Ensino superior; educação,ESCOLA DE PINDAMONHANGABA,41,Ensino; educação,S,Manual 2017 p.107,manual,
+M15,REI DO CHÁ,43,Serviços de alimentação; casa de chá,KING OF TEA,43,Serviços de alimentação; casa de chá,S,Manual 5.11,manual,imitação por tradução: o pipeline nominativo ainda não detecta
+M16,CIDADE DOS AUTOMÓVEIS,35,Comércio de veículos,CIDADE DOS CARROS,35,Comércio de veículos e peças,S,Manual 5.11,manual,
+M17,ETIMERT,14,Relógios,ETIMERT PLUS,14,Relógios,S,Manual 5.11,manual,
+M18,ITAPUCA,33,Bebidas alcoólicas; cachaça,ITAPUCA INN,32,Sucos de frutas; bebidas não alcoólicas,S,Manual 5.11,manual,
+M20a,LINE T,25,Vestuário; roupas,LINHA T,25,Vestuário; roupas,S,Manual 5.9.6,manual,
+M35,DORFLEX,5,Analgésicos; medicamentos,DORALFLEX,5,Analgésicos; medicamentos,S,STJ REsp 1.848.648,stj,
+I01,AÇAÍ DO ZÉ,43,Serviços de alimentação; lanchonete; sorveteria; açaiteria,AÇAÍ DO JOÃO,43,Serviços de alimentação; lanchonete; sorveteria; açaiteria,N,inferência (regra 4),inferencia,
+I02,AÇAÍ DO ZÉ,43,Serviços de alimentação; lanchonete; sorveteria; açaiteria,ZÉ DO AÇAÍ,43,Serviços de alimentação; lanchonete; sorveteria; açaiteria,S,inferência (regra 1),inferencia,
+I03,PIZZARIA DO ZÉ,43,Serviços de restaurante; pizzaria; entrega de refeições,PIZZARIA BELLA NAPOLI,43,Serviços de restaurante; pizzaria; entrega de refeições,N,inferência (regra 4),inferencia,
+I04,PIZZARIA BELLA NAPOLI,43,Serviços de restaurante; pizzaria; entrega de refeições,BELLA NAPOLI PIZZAS,43,Serviços de restaurante; pizzaria; entrega de refeições,S,inferência (regra 1),inferencia,
+I05,BARBEARIA DO JOÃO,44,Serviços de barbearia; cabeleireiro; corte de cabelo,BARBEARIA DO PEDRO,44,Serviços de barbearia; cabeleireiro; corte de cabelo,N,inferência (regra 4),inferencia,
+I06,BARBEARIA VIKING,44,Serviços de barbearia; cabeleireiro; corte de cabelo,VIKING BARBER SHOP,44,Serviços de barbearia; cabeleireiro; corte de cabelo,S,inferência (regra 1),inferencia,
+I07,MEGA AÇAÍ,43,Serviços de alimentação; açaiteria,MEGA PIZZA,43,Serviços de restaurante; pizzaria,N,inferência (regra 4/5),inferencia,MEGA é laudatório na cabeça das duas marcas: o escritório costuma vigiar (VIGIAR); juridicamente só coincidem termos fracos
+I08,KING AÇAÍ,43,Serviços de alimentação; açaiteria,AÇAÍ KING,43,Serviços de alimentação; açaiteria,S,inferência (conjunto reproduzido),inferencia,
+I09,CAFÉ DO PORTO,43,Serviços de cafeteria; restaurante,CAFÉ DO BRASIL,43,Serviços de cafeteria; restaurante,N,inferência (regra 4),inferencia,
+I10,JOPITAM,30,Massas alimentícias; pães; biscoitos,JOPITAM,39,Transporte rodoviário de cargas; logística; armazenagem,N,inferência (sem afinidade),inferencia,marca idêntica sem afinidade (alimentos × transporte de cargas): depende da revisão da afinidade por especificação (C3)
+I11,PIZZARIA DO BAIRRO,43,Serviços de restaurante; pizzaria,PIZZARIA DO CENTRO,43,Serviços de restaurante; pizzaria,N,inferência (só termos fracos),inferencia,
+I12,ODONTO SORRISO,44,Serviços odontológicos; clínica odontológica,ODONTO VIDA,44,Serviços odontológicos; clínica odontológica,N,inferência (regra 4),inferencia,
+I13,PET SHOP DO BIDU,44,Serviços de banho e tosa para animais; pet shop,PET SHOP AMIGO FIEL,44,Serviços de banho e tosa para animais; pet shop,N,inferência (regra 4),inferencia,
+I14,BURGER DO CHEF,43,Serviços de lanchonete; hamburgueria,TOP BURGER,43,Serviços de lanchonete; hamburgueria,N,inferência (regra 4/5),inferencia,

@@ -69,6 +69,13 @@ CLASSES_TRANSVERSAIS: frozenset[int] = frozenset({35})
 # abaixo de "mesma classe"; a similaridade semântica de spec refina depois).
 AFINIDADE_TRANSVERSAL: float = float(os.getenv("AFINIDADE_TRANSVERSAL", "0.70"))
 
+# Portão de resíduo (app/pipeline/portao_residuo.py): descarta o par cujo
+# único ponto em comum é termo que nomeia o produto, nacionalidade ou UF
+# (AÇAÍ DO ZÉ × AÇAÍ DO JOÃO). TAU = similaridade mínima entre os elementos
+# distintivos restantes para o par continuar no relatório.
+PORTAO_RESIDUO_ATIVO: bool = os.getenv("PORTAO_RESIDUO_ATIVO", "1").strip().lower() not in ("0", "false", "nao", "não", "")
+PORTAO_RESIDUO_TAU: float = float(os.getenv("PORTAO_RESIDUO_TAU", "0.82"))
+
 # ---------------------------------------------------------------------------
 # IA (Anthropic Claude — preferido; OpenAI como fallback)
 # ---------------------------------------------------------------------------

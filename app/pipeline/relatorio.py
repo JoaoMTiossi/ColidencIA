@@ -422,6 +422,46 @@ def _build_aba_tecnica(
 
 
 # ---------------------------------------------------------------------------
+# Aba 4 — Auditoria do portão de resíduo
+# ---------------------------------------------------------------------------
+
+_HEADERS_PORTAO = [
+    "#", "MARCA CLIENTE", "CLASSE CLIENTE", "MARCA TERCEIRO", "CLASSE TERCEIRO",
+    "PROCESSO TERCEIRO", "TIPO", "SCORE ALGORITMO", "MOTIVO DA REMOÇÃO",
+    "ESPECIFICAÇÃO CLIENTE", "ESPECIFICAÇÃO TERCEIRO",
+]
+
+
+def _build_aba_portao(wb: openpyxl.Workbook, descartados: list[dict]) -> None:
+    """Pares que o score alertaria, mas que o portão de resíduo removeu por só
+    coincidirem em termo que nomeia o produto, nacionalidade ou UF. Fica no
+    arquivo para conferência do analista; não vai para a aba do cliente."""
+    ws = wb.create_sheet("Removidos (termo comum)")
+    ws.append(_HEADERS_PORTAO)
+    for cell in ws[1]:
+        cell.font = Font(bold=True)
+        cell.alignment = Alignment(horizontal="center")
+    for i, r in enumerate(descartados, start=1):
+        ws.append([
+            i,
+            r.get("marca_base", ""),
+            r.get("ncl_base", ""),
+            r.get("marca_rpi", ""),
+            r.get("ncl_rpi", ""),
+            r.get("processo_rpi", ""),
+            _tipo_label(r.get("tipo_acao", "")),
+            r.get("score_final") or r.get("score_nome", 0),
+            r.get("motivo_portao", ""),
+            (r.get("spec_base", "") or "")[:300],
+            (r.get("spec_rpi", "") or "")[:300],
+        ])
+    ws.auto_filter.ref = ws.dimensions
+    ws.freeze_panes = "A2"
+    for i, w in enumerate([5, 40, 8, 40, 8, 15, 12, 10, 60, 50, 50], start=1):
+        ws.column_dimensions[get_column_letter(i)].width = w
+
+
+# ---------------------------------------------------------------------------
 # Aba 3 — Resumo
 # ---------------------------------------------------------------------------
 
@@ -459,6 +499,7 @@ def _build_aba_resumo(
         ["Camada 2 (Fonético)", stats.get("camada2_count", 0)],
         ["Camada 3 (Especificação)", stats.get("camada3_count", 0)],
         ["Camada 4 (Scoring)", stats.get("camada4_count", 0)],
+        ["Removidos pelo portão de resíduo (termo comum)", stats.get("removidos_portao", 0)],
     ]
 
     for row in resumo_data:
@@ -483,15 +524,19 @@ def gerar_xlsx(
     resultados: list[dict],
     stats: dict,
     output_path: str,
+    descartados_portao: list[dict] | None = None,
 ) -> str:
     """
-    Gera o relatório Excel com três abas.
+    Gera o relatório Excel com três abas (quatro, se houver pares removidos
+    pelo portão de resíduo — aba de auditoria "Removidos (termo comum)").
     Retorna o caminho do arquivo gerado.
     """
     wb = openpyxl.Workbook()
     _build_aba_relatorio(wb, resultados, stats)
     _build_aba_tecnica(wb, resultados)
     _build_aba_resumo(wb, stats)
+    if descartados_portao:
+        _build_aba_portao(wb, descartados_portao)
     wb.save(output_path)
     return output_path
 

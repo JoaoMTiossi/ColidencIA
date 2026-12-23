@@ -13,12 +13,19 @@ import unicodedata
 from collections import Counter, defaultdict
 from typing import Callable
 
-from ..config import DESPACHOS_OPOSICAO, DESPACHOS_PAN, OUTPUT_DIR, TAMANHO_LOTE_RPI
+from ..config import (
+    DESPACHOS_OPOSICAO,
+    DESPACHOS_PAN,
+    OUTPUT_DIR,
+    PORTAO_RESIDUO_ATIVO,
+    TAMANHO_LOTE_RPI,
+)
 from ..parsers.parse_excel import parse_excel
 from ..parsers.parse_xml import parse_rpi_xml
 from .fonetica import camada2
 from .ia_refinamento import camada5
 from .nome_identico import camada1, reclassificar_pos_c3
+from .portao_residuo import avaliar_portao
 from .preprocessor import preprocessar_lote
 from .scoring import camada4
 from .especificacao import camada3
@@ -132,6 +139,7 @@ def _processar_lote(
     filtrar_titular: Callable[[list[dict]], tuple[list[dict], int]],
     progress: Callable[[str, int], None],
     pct: int,
+    descartados_portao: list[dict] | None = None,
 ) -> tuple[list[dict], float, dict]:
     """
     Executa C1→C5 para um lote de marcas da RPI contra a carteira completa.
@@ -139,8 +147,12 @@ def _processar_lote(
     custo_inicial: gasto IA acumulado nos lotes anteriores — o budget da
     camada 5 é global por execução, não por lote.
 
+    descartados_portao: se for uma lista, recebe os pares removidos pelo
+    portão de resíduo (C1 e C4), com "motivo_portao", para auditoria.
+
     Retorna (resultados_do_lote, custo_ia_do_lote, contadores).
     """
+    removidos_portao: list[dict] = []
     # Camada 1 — Nome idêntico
     alertas_c1_raw, rpi_restante = camada1(carteira, rpi_chunk)
 
@@ -155,6 +167,18 @@ def _processar_lote(
             # A C3 refinou score_spec — re-derivar classificacao/nivel/score
             # para o registro sair consistente (sem ALTA com afinidade baixa).
             reclassificar_pos_c3(a)
+        # Portão de resíduo também vale para C1: núcleo idêntico extraído de
+        # marcas que só coincidem no termo do produto ("AÇAÍ BRASIL" ×
+        # "AÇAÍ NACIONAL") não é colidência. Reprodução do conjunto passa.
+        if PORTAO_RESIDUO_ATIVO:
+            mantidos_c1 = []
+            for a in alertas_c1:
+                mantem, motivo = avaliar_portao(a)
+                if mantem:
+                    mantidos_c1.append(a)
+                else:
+                    removidos_portao.append({**a, "motivo_portao": motivo})
+            alertas_c1 = mantidos_c1
     else:
         alertas_c1 = alertas_c1_raw
 
@@ -165,7 +189,7 @@ def _processar_lote(
     candidatos_c3 = camada3(candidatos_c2)
 
     # Camada 4 — Scoring composto (alertas C1 já têm score, bypassam C4)
-    scored_c4 = camada4(candidatos_c3)
+    scored_c4 = camada4(candidatos_c3, descartados=removidos_portao)
 
     # Pós-filtros PRÉ-IA — rodam antes da camada 5 para não gastar orçamento
     # com pares que seriam removidos no pós-processamento.
@@ -198,7 +222,13 @@ def _processar_lote(
         "camada3_count": len(candidatos_c3),
         "camada4_count": len(scored_c4),
         "removidos_titular": rem_t1 + rem_t4,
+        "removidos_portao": len(removidos_portao),
     }
+    if descartados_portao is not None:
+        # Auditoria só do que interessa: par cujo titular da RPI é cliente
+        # já seria removido de qualquer forma.
+        removidos_portao, _ = filtrar_titular(removidos_portao)
+        descartados_portao.extend(removidos_portao)
     return alertas_c1 + scored_c4, custo_lote, contadores
 
 
@@ -360,6 +390,7 @@ def executar_pipeline(
     )
 
     acumulado: list[dict] = []
+    descartados_portao: list[dict] = []
     custo_ia = 0.0
     contadores_totais: defaultdict[str, int] = defaultdict(int)
 
@@ -375,6 +406,7 @@ def executar_pipeline(
             filtrar_titular=_filtrar_titular,
             progress=_progress,
             pct=pct,
+            descartados_portao=descartados_portao,
         )
         custo_ia += custo_lote
         acumulado.extend(resultados_lote)
@@ -389,6 +421,14 @@ def executar_pipeline(
             f"{int(100 * (i + 1) / total_lotes)}% "
             f"({len(acumulado)} alertas acumulados, custo IA ${custo_ia:.4f})",
             pct,
+        )
+
+    if contadores_totais.get("removidos_portao"):
+        _progress(
+            f"Portão de resíduo: {contadores_totais['removidos_portao']} par(es) "
+            f"removido(s) — só coincidem em termo que nomeia o produto, "
+            f"nacionalidade ou UF (lista na aba de auditoria)",
+            95,
         )
 
     if contadores_totais.get("removidos_titular"):
@@ -442,6 +482,7 @@ def executar_pipeline(
         "camada2_count": contadores_totais.get("camada2_count", 0),
         "camada3_count": contadores_totais.get("camada3_count", 0),
         "camada4_count": contadores_totais.get("camada4_count", 0),
+        "removidos_portao": contadores_totais.get("removidos_portao", 0),
         "total_lotes": total_lotes,
     }
 
@@ -450,6 +491,7 @@ def executar_pipeline(
 
     return {
         "resultados": dedup,
+        "descartados_portao": _dedup_pares(descartados_portao),
         "stats": stats,
         "custo_ia_usd": custo_ia,
         "tempo_seg": tempo,
