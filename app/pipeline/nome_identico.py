@@ -125,7 +125,10 @@ def reclassificar_pos_c3(alerta: dict) -> dict:
     if motivo not in ("nome_identico", "nucleo_identico"):
         return alerta
     spec = alerta.get("score_spec", 0.0)
-    if alerta.get("classes_colidem_flag"):
+    if alerta.get("af_mercado_confiavel"):
+        # Especificações legíveis: a afinidade de mercado decide, não a matriz.
+        colidem = spec >= 0.60
+    elif alerta.get("classes_colidem_flag"):
         colidem = spec >= 0.60
     else:
         colidem = spec >= 0.80

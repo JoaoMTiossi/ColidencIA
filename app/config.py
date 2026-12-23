@@ -76,6 +76,23 @@ AFINIDADE_TRANSVERSAL: float = float(os.getenv("AFINIDADE_TRANSVERSAL", "0.70"))
 PORTAO_RESIDUO_ATIVO: bool = os.getenv("PORTAO_RESIDUO_ATIVO", "1").strip().lower() not in ("0", "false", "nao", "não", "")
 PORTAO_RESIDUO_TAU: float = float(os.getenv("PORTAO_RESIDUO_TAU", "0.82"))
 
+# Afinidade por especificação (app/pipeline/mercados.py): cada especificação
+# é ligada a mercados (app/data/mercados.csv) e a tabela
+# app/data/afinidade_mercados.csv diz quanto cada par se relaciona. Quando as
+# duas especificações são legíveis, a afinidade de mercado substitui a matriz
+# de classes (que considerava afins 63% dos pares de classes). Abaixo de
+# AFINIDADE_MERCADO_MINIMA o par sai mesmo com nome idêntico (JOPITAM massas ×
+# JOPITAM transporte de cargas).
+# DESLIGADA por padrão até decisão do escritório: no gold set, 19 pares
+# sinalizados saem (373 -> 354; nome igual ou quase, mercados sem relação) e
+# test_bypass_classe_nucleo_quase_identico_cross_class (KMEY perfumes × KEMEI
+# veículos) exige que esse tipo de par continue alertado. Dados reais (1.200
+# marcas da RPI 2919 × RPI 2920): 11.845 -> 7.276 alertas com ela ligada.
+AFINIDADE_MERCADO_ATIVA: bool = os.getenv("AFINIDADE_MERCADO_ATIVA", "0").strip().lower() not in ("0", "false", "nao", "não", "")
+AFINIDADE_MERCADO_MINIMA: float = float(os.getenv("AFINIDADE_MERCADO_MINIMA", "0.35"))
+# Piso para itens da mesma classe com especificações em mercados distintos.
+AFINIDADE_MESMA_CLASSE_PISO: float = float(os.getenv("AFINIDADE_MESMA_CLASSE_PISO", "0.45"))
+
 # ---------------------------------------------------------------------------
 # IA (Anthropic Claude — preferido; OpenAI como fallback)
 # ---------------------------------------------------------------------------

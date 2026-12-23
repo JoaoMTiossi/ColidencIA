@@ -10,6 +10,7 @@ mercadológica para configurar colidência (LPI art. 124, XIX).
 from __future__ import annotations
 
 from ..config import (
+    AFINIDADE_MESMA_CLASSE_PISO,
     CLASSES_CAUTELA_ALTA,
     ELEMENTOS_DESGASTADOS,
     FATOR_CAUTELA,
@@ -198,6 +199,11 @@ def camada4(
         # _afinidade_correlatas sozinha retorna 0 para pares em COLLISIONS mas
         # fora do CSV de correlatas, causando penalidade cross-class indevida.
         af_classes = _afinidade_classes(ncl_a, ncl_b)
+        # Afinidade de mercado legível (C3) prevalece sobre a matriz de classes.
+        if par.get("af_mercado_confiavel"):
+            af_classes = par.get("af_mercado", af_classes)
+            if ncl_a == ncl_b:
+                af_classes = max(af_classes, AFINIDADE_MESMA_CLASSE_PISO)
         bonus = 0.8 * af_classes
 
         # Gate: termo desgastado em classes sem relação — descarta sem score

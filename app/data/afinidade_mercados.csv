@@ -1,0 +1,134 @@
+mercado_a,mercado_b,afinidade,criterio
+alimentos,alimentacao_servicos,0.80,complementaridade e mesma origem habitual (restaurante que vende o produto; produto que leva a marca do restaurante)
+alimentos,bebidas,0.65,mesmos canais de venda (supermercado) e mesmo público
+alimentos,bebidas_alcoolicas,0.50,canais de venda comuns; finalidade diversa
+alimentos,agro,0.55,matéria-prima e produto (grãos; frutas; hortifruti)
+alimentos,saude_produtos,0.45,suplementos e alimentos funcionais vendidos nos mesmos canais
+alimentos,utensilios_casa,0.35,complementaridade fraca (cozinha)
+alimentos,embalagens,0.35,insumo do produto; público diverso
+alimentos,logistica_cargas,0.30,só armazenagem ou transporte de alimentos; mercado diverso (caso JOPITAM)
+alimentos,animais_pet,0.25,alimento humano × alimento animal; canais parcialmente comuns
+bebidas,bebidas_alcoolicas,0.80,mesma natureza; mesmos canais e mesma origem habitual
+bebidas,alimentacao_servicos,0.75,complementaridade (bar; lanchonete)
+bebidas_alcoolicas,alimentacao_servicos,0.75,complementaridade (bar; cervejaria com restaurante)
+bebidas_alcoolicas,entretenimento,0.35,vida noturna; finalidade diversa
+bebidas_alcoolicas,tabaco,0.40,canais de venda comuns (tabacaria; bar)
+alimentacao_servicos,hospedagem,0.65,mesma classe 43; hotel com restaurante
+alimentacao_servicos,eventos,0.65,bufê e serviço de alimentação para eventos
+alimentacao_servicos,entretenimento,0.45,bar com música; casa noturna
+alimentacao_servicos,logistica_cargas,0.50,delivery de refeições e entrega
+alimentacao_servicos,turismo,0.35,serviços turísticos com alimentação
+alimentacao_servicos,utensilios_casa,0.35,equipamento de cozinha × serviço de alimentação
+hospedagem,turismo,0.80,complementaridade direta (viagem e hospedagem)
+hospedagem,eventos,0.45,hotel com espaço para eventos
+hospedagem,imobiliario,0.40,aluguel de temporada × locação de imóveis
+turismo,transporte_passageiros,0.70,transporte turístico e de viajantes
+turismo,eventos,0.45,pacotes de viagem para eventos
+turismo,entretenimento,0.45,passeios; parques; cultura
+transporte_passageiros,logistica_cargas,0.60,mesma classe 39; transportadoras que atuam nos dois
+transporte_passageiros,veiculos,0.65,aluguel de veículos; frota; mobilidade
+logistica_cargas,veiculos,0.55,caminhões; peças; frota de carga
+logistica_cargas,embalagens,0.45,embalagem e expedição de mercadorias
+logistica_cargas,ambiental,0.40,coleta e transporte de resíduos
+veiculos,maquinas_ferramentas,0.60,motores; peças; oficina
+veiculos,energia_combustiveis,0.50,combustíveis; lubrificantes; postos
+veiculos,seguranca,0.40,rastreamento; blindagem
+veiculos,eletronicos,0.35,som e eletrônica automotiva
+vestuario_moda,joias_relogios,0.75,acessórios de moda; mesmos canais e mesmo público
+vestuario_moda,textil,0.65,matéria-prima e produto; confecção
+vestuario_moda,cosmeticos_higiene,0.50,moda e beleza nos mesmos canais (lojas de departamento; marcas de moda com perfumaria)
+vestuario_moda,esportes_fitness,0.50,roupa e calçado esportivo
+vestuario_moda,otica,0.50,óculos de sol como acessório de moda
+vestuario_moda,beleza_servicos,0.35,consultoria de imagem; público comum
+joias_relogios,otica,0.45,acessórios; mesmos canais
+joias_relogios,cosmeticos_higiene,0.45,presentes; mesmos canais
+joias_relogios,eletronicos,0.35,relógios inteligentes
+textil,moveis_decoracao,0.60,cama mesa e banho; cortinas; estofados
+cosmeticos_higiene,beleza_servicos,0.80,complementaridade direta (salão usa e vende o produto)
+cosmeticos_higiene,saude_produtos,0.60,dermocosméticos; farmácia
+cosmeticos_higiene,limpeza,0.55,mesma classe 3; sabões e higiene
+cosmeticos_higiene,saude_servicos,0.45,dermatologia; estética médica
+cosmeticos_higiene,quimica_industrial,0.40,matérias-primas para cosméticos
+beleza_servicos,saude_servicos,0.60,estética; dermatologia; spa e terapias
+beleza_servicos,esportes_fitness,0.35,bem-estar; público comum
+saude_produtos,saude_servicos,0.80,complementaridade direta (medicamento e tratamento)
+saude_produtos,otica,0.50,produtos para a visão
+saude_produtos,animais_pet,0.45,medicamentos veterinários
+saude_produtos,quimica_industrial,0.40,insumos farmacêuticos
+saude_servicos,otica,0.60,oftalmologia e ótica
+saude_servicos,esportes_fitness,0.50,fisioterapia; condicionamento físico
+saude_servicos,servicos_pessoais,0.40,cuidadores; acompanhantes
+saude_servicos,financeiro,0.35,planos de saúde
+animais_pet,agro,0.55,ração; pecuária; animais vivos
+quimica_industrial,limpeza,0.50,produtos químicos e de limpeza
+quimica_industrial,construcao,0.50,tintas; selantes; impermeabilizantes
+quimica_industrial,agro,0.55,fertilizantes; defensivos
+quimica_industrial,energia_combustiveis,0.45,petroquímica; lubrificantes
+quimica_industrial,embalagens,0.40,plásticos e resinas
+quimica_industrial,maquinas_ferramentas,0.35,insumos industriais
+energia_combustiveis,construcao,0.50,instalação de sistemas de energia solar e elétricos
+energia_combustiveis,maquinas_ferramentas,0.50,geradores; motores
+energia_combustiveis,ambiental,0.45,energia renovável
+construcao,imobiliario,0.75,incorporação; construção para venda e locação
+construcao,moveis_decoracao,0.60,acabamento; marcenaria; decoração de interiores
+construcao,maquinas_ferramentas,0.50,ferramentas; equipamentos de obra
+construcao,pesquisa_engenharia,0.60,engenharia; projetos; inspeção
+construcao,seguranca,0.45,instalação de alarmes; cercas e controle de acesso
+construcao,ambiental,0.50,saneamento; resíduos de obra
+construcao,limpeza,0.40,limpeza pós-obra; conservação predial
+construcao,utensilios_casa,0.40,louças sanitárias; aparelhos de ar e aquecimento
+imobiliario,financeiro,0.65,mesma classe 36; financiamento imobiliário
+imobiliario,juridico,0.35,documentação e registro de imóveis
+financeiro,servicos_empresariais,0.55,contabilidade; consultoria financeira
+financeiro,juridico,0.40,assessoria tributária e contratual
+financeiro,ti_software,0.40,software financeiro; meios de pagamento
+servicos_empresariais,design_criacao,0.65,publicidade; branding; identidade visual
+servicos_empresariais,eventos,0.55,feiras; eventos corporativos e promocionais
+servicos_empresariais,juridico,0.55,assessoria a empresas
+servicos_empresariais,varejo_geral,0.55,mesma classe 35
+servicos_empresariais,ti_software,0.45,marketing digital; dados; plataformas
+servicos_empresariais,editorial_grafica,0.45,material publicitário impresso
+servicos_empresariais,educacao,0.40,treinamento corporativo
+servicos_empresariais,telecom,0.35,comunicação; call center
+juridico,seguranca,0.35,investigação
+juridico,servicos_pessoais,0.35,mesma classe 45
+seguranca,ti_software,0.45,segurança eletrônica e da informação
+seguranca,eletronicos,0.50,câmeras; alarmes; equipamentos
+servicos_pessoais,eventos,0.40,cerimônias; encontros
+educacao,editorial_grafica,0.65,livros didáticos; publicações educacionais
+educacao,entretenimento,0.50,mesma classe 41; cursos de arte; música; cultura
+educacao,esportes_fitness,0.50,escolinhas; educação física
+educacao,eventos,0.45,congressos; palestras; seminários
+educacao,brinquedos_jogos,0.40,brinquedos e jogos educativos
+educacao,ti_software,0.35,plataformas de ensino a distância
+entretenimento,eventos,0.70,shows; festas; espetáculos
+entretenimento,esportes_fitness,0.50,mesma classe 41; eventos esportivos
+entretenimento,editorial_grafica,0.50,publicações; mídia
+entretenimento,brinquedos_jogos,0.55,jogos e entretenimento
+entretenimento,telecom,0.50,rádio; TV; streaming
+entretenimento,ti_software,0.45,jogos eletrônicos; aplicativos de conteúdo
+entretenimento,eletronicos,0.40,áudio e vídeo
+eventos,esportes_fitness,0.45,eventos esportivos
+eventos,brinquedos_jogos,0.45,artigos para festas
+eventos,moveis_decoracao,0.40,decoração de festas
+esportes_fitness,brinquedos_jogos,0.45,mesma classe 28 (artigos esportivos)
+editorial_grafica,design_criacao,0.60,artes gráficas
+editorial_grafica,embalagens,0.55,papel e papelão
+editorial_grafica,brinquedos_jogos,0.35,livros e jogos infantis
+design_criacao,ti_software,0.50,design de interfaces e sites
+design_criacao,moveis_decoracao,0.45,design de interiores e de produto
+ti_software,eletronicos,0.70,software e hardware; mesmos canais e mesma origem
+ti_software,telecom,0.65,redes; internet; comunicação de dados
+ti_software,pesquisa_engenharia,0.55,mesma classe 42; pesquisa e desenvolvimento
+eletronicos,telecom,0.60,aparelhos de telecomunicação
+eletronicos,utensilios_casa,0.45,eletrodomésticos e eletrônicos
+pesquisa_engenharia,ambiental,0.50,consultoria e análises ambientais
+pesquisa_engenharia,maquinas_ferramentas,0.45,engenharia mecânica; inspeção
+moveis_decoracao,utensilios_casa,0.65,artigos para a casa; mesmos canais
+agro,maquinas_ferramentas,0.50,máquinas e implementos agrícolas
+agro,ambiental,0.45,reflorestamento; manejo
+agro,moveis_decoracao,0.35,flores e plantas ornamentais
+maquinas_ferramentas,utensilios_casa,0.40,pequenos aparelhos e ferramentas domésticas
+embalagens,utensilios_casa,0.45,recipientes; descartáveis
+limpeza,ambiental,0.50,coleta; higienização; resíduos
+varejo_geral,*,0.35,comércio sem objeto identificado: afinidade fraca com qualquer produto

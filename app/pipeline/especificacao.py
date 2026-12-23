@@ -12,6 +12,9 @@ import os
 from functools import lru_cache
 
 from ..config import (
+    AFINIDADE_MERCADO_ATIVA,
+    AFINIDADE_MERCADO_MINIMA,
+    AFINIDADE_MESMA_CLASSE_PISO,
     AFINIDADE_TRANSVERSAL,
     CLASSES_TRANSVERSAIS,
     COLLISIONS,
@@ -19,6 +22,7 @@ from ..config import (
     THRESHOLD_ESPECIFICACAO,
 )
 from ..utils.embeddings import cosseno, embeddings_disponivel, encode_textos
+from .mercados import afinidade_especificacao, descrever
 
 logger = logging.getLogger(__name__)
 
@@ -184,7 +188,11 @@ def _construir_indice_embeddings(candidatos: list[dict]) -> dict[str, "np.ndarra
 # Camada 3 principal
 # ---------------------------------------------------------------------------
 
-def camada3(candidatos: list[dict]) -> list[dict]:
+def camada3(
+    candidatos: list[dict],
+    descartados: list[dict] | None = None,
+    usar_mercados: bool | None = None,
+) -> list[dict]:
     """
     Filtra candidatos pela afinidade de especificação.
     Mantém apenas pares com score_spec ≥ THRESHOLD_ESPECIFICACAO.
@@ -202,7 +210,14 @@ def camada3(candidatos: list[dict]) -> list[dict]:
     Decisão de design: alertas C1 (nome idêntico) cross-class sem afinidade
     real também são descartados aqui — alto renome (art. 125 LPI) é exceção
     rara, avaliada manualmente fora do pipeline.
+
+    Afinidade de mercado (mercados.py): quando as duas especificações são
+    legíveis, ela substitui o sinal de classe — a especificação prevalece
+    sobre a classe, como no Manual. Abaixo de AFINIDADE_MERCADO_MINIMA nem o
+    nome idêntico escapa. Pares que passariam antes e saem por esta regra vão
+    para `descartados` (se for lista), com "motivo_portao".
     """
+    usar_mercados = AFINIDADE_MERCADO_ATIVA if usar_mercados is None else usar_mercados
     if not candidatos:
         return []
 
@@ -262,12 +277,35 @@ def camada3(candidatos: list[dict]) -> list[dict]:
         # score_spec é gravado normalmente (não inventado) para que C4/C5
         # avaliem o mérito real do par.
         escapa_bypass = bool(par.get("bypass_classe")) or par.get("score_nucleo", 0.0) >= 0.92
+        passaria_antes = score_spec >= THRESHOLD_ESPECIFICACAO or escapa_bypass
+
+        am = afinidade_especificacao(
+            spec_a, ncl_a, spec_b, ncl_b, par.get("marca_base", ""), par.get("marca_rpi", ""),
+        ) if usar_mercados else None
+        if am is not None and am.confiavel:
+            score_spec = am.afinidade
+            if ncl_a == ncl_b:
+                score_spec = max(score_spec, AFINIDADE_MESMA_CLASSE_PISO)
+            if score_spec < AFINIDADE_MERCADO_MINIMA:
+                escapa_bypass = False
+        elif am is not None and am.mercados_a and am.mercados_b:
+            # Leitura parcial: a especificação só pode somar evidência.
+            score_spec = max(score_spec, am.afinidade)
 
         if score_spec >= THRESHOLD_ESPECIFICACAO or escapa_bypass:
             updated = dict(par)
             updated["score_spec"] = round(score_spec, 4)
             updated["score_spec_semantico"] = round(sc_3c, 4)
             updated["camada_deteccao"] = 3
+            if am is not None:
+                updated["af_mercado"] = round(am.afinidade, 4)
+                updated["af_mercado_confiavel"] = am.confiavel
+                updated["mercados_par"] = descrever(am)
             aprovados.append(updated)
+        elif passaria_antes and descartados is not None:
+            removido = dict(par)
+            removido["score_spec"] = round(score_spec, 4)
+            removido["motivo_portao"] = f"sem afinidade de mercado: {descrever(am)}"
+            descartados.append(removido)
 
     return aprovados
