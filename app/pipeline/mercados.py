@@ -123,7 +123,7 @@ def descricao_mercado(mercado: str) -> str:
 
 _RE_EXCETO = re.compile(r"\b(exceto|excluindo|excluidos?|nao incluind\w*|salvo)\b.*$")
 _RE_CANAL = re.compile(
-    r"\b(?:atraves|por meio|por intermedio|pela|pelo|via|em)\s+(?:de\s+|da\s+|do\s+)?"
+    r"\b(?:atraves|por meio|por intermedio|por|pela|pelo|via|em)\s+(?:de\s+|da\s+|do\s+)?"
     r"(?:qualquer meio|um\s+|uma\s+|a\s+|o\s+|da\s+|do\s+|de\s+)?"
     r"(?:websites?|sites?|internet|rede mundial de computadores|redes? de computadores|"
     r"redes sociais|aplicativos?|plataformas? digita\w*|plataformas?|meios? eletronicos?|"
@@ -216,6 +216,10 @@ def perfil_especificacao(spec: str, ncl: int) -> PerfilEspecificacao:
         item = _RE_CANAL.sub(" ", item)
         item = _RE_CANAL_2.sub(" ", item)
         if ncl == 35 and not _eh_item_de_venda(item):
+            # Serviço da 35 só conta como lido se alguma expressão do léxico
+            # casar: "(sem XML RPI)" ou texto sem sentido não é especificação.
+            if not _mercados_texto(item):
+                continue
             achados = {"servicos_empresariais"}
         else:
             achados = _mercados_texto(item)

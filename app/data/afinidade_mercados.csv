@@ -1,7 +1,7 @@
 mercado_a,mercado_b,afinidade,criterio
 alimentos,alimentacao_servicos,0.80,complementaridade e mesma origem habitual (restaurante que vende o produto; produto que leva a marca do restaurante)
 alimentos,bebidas,0.65,mesmos canais de venda (supermercado) e mesmo público
-alimentos,bebidas_alcoolicas,0.50,canais de venda comuns; finalidade diversa
+alimentos,bebidas_alcoolicas,0.40,"Só o canal supermercado sustenta o par, e canal que vende de tudo é critério fraco; natureza e finalidade diversas"
 alimentos,agro,0.55,matéria-prima e produto (grãos; frutas; hortifruti)
 alimentos,saude_produtos,0.45,suplementos e alimentos funcionais vendidos nos mesmos canais
 alimentos,utensilios_casa,0.35,complementaridade fraca (cozinha)
@@ -16,7 +16,7 @@ bebidas_alcoolicas,tabaco,0.40,canais de venda comuns (tabacaria; bar)
 alimentacao_servicos,hospedagem,0.65,mesma classe 43; hotel com restaurante
 alimentacao_servicos,eventos,0.65,bufê e serviço de alimentação para eventos
 alimentacao_servicos,entretenimento,0.45,bar com música; casa noturna
-alimentacao_servicos,logistica_cargas,0.50,delivery de refeições e entrega
+alimentacao_servicos,logistica_cargas,0.35,"Delivery de refeições já é termo de alimentacao_servicos; restaurante × transporte rodoviário/armazenagem é par sem relação de mercado (mesma lógica de alimentos × logistica_cargas = 0,30, caso JOPITAM)"
 alimentacao_servicos,turismo,0.35,serviços turísticos com alimentação
 alimentacao_servicos,utensilios_casa,0.35,equipamento de cozinha × serviço de alimentação
 hospedagem,turismo,0.80,complementaridade direta (viagem e hospedagem)
@@ -37,7 +37,7 @@ veiculos,eletronicos,0.35,som e eletrônica automotiva
 vestuario_moda,joias_relogios,0.75,acessórios de moda; mesmos canais e mesmo público
 vestuario_moda,textil,0.65,matéria-prima e produto; confecção
 vestuario_moda,cosmeticos_higiene,0.50,moda e beleza nos mesmos canais (lojas de departamento; marcas de moda com perfumaria)
-vestuario_moda,esportes_fitness,0.50,roupa e calçado esportivo
+vestuario_moda,esportes_fitness,0.60,"Roupas e calçados esportivos × artigos esportivos (28): mesmas lojas (artigos esportivos), mesmas marcas, mesmo público; complementaridade direta"
 vestuario_moda,otica,0.50,óculos de sol como acessório de moda
 vestuario_moda,beleza_servicos,0.35,consultoria de imagem; público comum
 joias_relogios,otica,0.45,acessórios; mesmos canais
@@ -100,7 +100,7 @@ educacao,entretenimento,0.50,mesma classe 41; cursos de arte; música; cultura
 educacao,esportes_fitness,0.50,escolinhas; educação física
 educacao,eventos,0.45,congressos; palestras; seminários
 educacao,brinquedos_jogos,0.40,brinquedos e jogos educativos
-educacao,ti_software,0.35,plataformas de ensino a distância
+educacao,ti_software,0.45,"Cursos de informática/programação e plataformas de EAD: mesma origem habitual (edtechs, escolas de informática), complementaridade e mesmo público; 0,35 exigia nome quase idêntico"
 entretenimento,eventos,0.70,shows; festas; espetáculos
 entretenimento,esportes_fitness,0.50,mesma classe 41; eventos esportivos
 entretenimento,editorial_grafica,0.50,publicações; mídia
@@ -113,7 +113,7 @@ eventos,brinquedos_jogos,0.45,artigos para festas
 eventos,moveis_decoracao,0.40,decoração de festas
 esportes_fitness,brinquedos_jogos,0.45,mesma classe 28 (artigos esportivos)
 editorial_grafica,design_criacao,0.60,artes gráficas
-editorial_grafica,embalagens,0.55,papel e papelão
+editorial_grafica,embalagens,0.45,"A ligação é só a gráfica de embalagens/papelão; livros, jornais e papelaria × embalagens não guardam afinidade (ver divisão proposta de editorial_grafica)"
 editorial_grafica,brinquedos_jogos,0.35,livros e jogos infantis
 design_criacao,ti_software,0.50,design de interfaces e sites
 design_criacao,moveis_decoracao,0.45,design de interiores e de produto
@@ -127,8 +127,25 @@ pesquisa_engenharia,maquinas_ferramentas,0.45,engenharia mecânica; inspeção
 moveis_decoracao,utensilios_casa,0.65,artigos para a casa; mesmos canais
 agro,maquinas_ferramentas,0.50,máquinas e implementos agrícolas
 agro,ambiental,0.45,reflorestamento; manejo
-agro,moveis_decoracao,0.35,flores e plantas ornamentais
+agro,moveis_decoracao,0.45,"Flores e plantas naturais × arranjos, flores artificiais e decoração: floriculturas vendem ambos, mesma finalidade decorativa e mesmo público"
 maquinas_ferramentas,utensilios_casa,0.40,pequenos aparelhos e ferramentas domésticas
 embalagens,utensilios_casa,0.45,recipientes; descartáveis
 limpeza,ambiental,0.50,coleta; higienização; resíduos
 varejo_geral,*,0.35,comércio sem objeto identificado: afinidade fraca com qualquer produto
+servicos_empresariais,*,0.35,"Curinga por prudência de vigilância. Na 35 todo item de serviço vira servicos_empresariais, inclusive franquia/gestão da própria rede; par ausente = 0 eliminava nomes idênticos (gold: FLUXO×FLUXOO, BRAVEC×BRAVA, JB×JB). 0,35 não afirma afinidade: só impede a eliminação automática e exige nome quase idêntico"
+limpeza,utensilios_casa,0.55,"Saneantes (3/5) × vassouras, rodos, baldes, esponjas, lixeiras (21): complementaridade direta, mesma gôndola e mesma origem habitual (fabricantes de utensílios de limpeza vendem saneantes e vice-versa)"
+textil,utensilios_casa,0.50,"Cama, mesa e banho (24) × louças e utilidades domésticas (21): mesmos canais (lojas de casa/enxoval), mesmo público, complementaridade (mesa posta)"
+saude_produtos,esportes_fitness,0.45,"Suplementos (5) × academias e artigos esportivos: academias vendem suplementos, marcas de suplemento patrocinam academias/atletas; mesmo público"
+energia_combustiveis,logistica_cargas,0.40,NOVO. Distribuição e entrega de gás e combustíveis (gold ZAPGÁS: entrega de gás × revenda de gás); finalidade complementar e mesma origem habitual (distribuidoras)
+energia_combustiveis,eletronicos,0.45,"Baterias, inversores, carregadores (9) × energia solar/geração (4/37/40/42): complementaridade e mesma origem (integradores vendem kits com inversor e bateria)"
+vestuario_moda,seguranca,0.40,"Uniformes profissionais × EPI: mesmo fornecedor (lojas de uniformes e EPIs), mesmo público empresarial, finalidade complementar"
+servicos_empresariais,entretenimento,0.40,"Publicidade/marketing × produção audiovisual, conteúdo e influência digital: produtoras fazem filmes publicitários e agências produzem conteúdo; mesma origem e público"
+alimentos,eventos,0.40,"Doces, bolos e salgados para festas (30) × organização de festas e casamentos: complementaridade e mesmo público (bufê já tem 0,65 com eventos)"
+saude_servicos,pesquisa_engenharia,0.40,NOVO. Laboratório de análises clínicas × laboratório de análises/ensaios e pesquisa médica (42): mesma natureza de serviço laboratorial e mesma origem; nome 'Laboratório X' liga a pesquisa_engenharia
+saude_produtos,pesquisa_engenharia,0.40,NOVO. Medicamentos/diagnósticos × P&D farmacêutica e biotecnologia: origem habitual (laboratórios farmacêuticos pesquisam e fabricam)
+quimica_industrial,pesquisa_engenharia,0.40,"Produtos químicos (1/2/17) × análises químicas e engenharia química (42): mesma origem, serviço técnico complementar ao produto"
+eletronicos,brinquedos_jogos,0.40,"Consoles, brinquedos eletrônicos, drones (9) × brinquedos (28): mesmos canais (lojas de brinquedos e eletrônicos), mesmo público infantojuvenil"
+eletronicos,maquinas_ferramentas,0.40,"Componentes, sensores e CLPs (9) × máquinas e automação industrial (7): mesmos distribuidores técnicos, complementaridade"
+editorial_grafica,eletronicos,0.40,"Papelaria × informática (impressoras, cartuchos, periféricos): canal típico 'papelaria e informática' e complementaridade"
+seguranca,logistica_cargas,0.40,"Escolta, rastreamento e gerenciamento de risco de cargas: serviço complementar ao transporte, mesmo público"
+limpeza,seguranca,0.40,"Facilities: empresas de limpeza e conservação prestam portaria e vigilância (mesmo prestador, mesmo público condominial/empresarial)"
