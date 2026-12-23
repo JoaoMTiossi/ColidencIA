@@ -32,11 +32,12 @@
 | P3 Sonnet 5.6 | 53 (80%) | 75 (86%) | 19 |
 | P3 Opus 5.5 | 52 (79%) | 78 (90%) | 20 |
 | P4 Haiku 5.5 | 55 (83%) | 65 (75%) | 14 |
+| P4 Opus 5.5 | 56 (85%) | 76 (87%) | 20 |
 | **P4 Sonnet 5.6** | **55 (83%)** | **77 (89%)** | **20** |
 | **P4 Sonnet 5.6 (repetição)** | **55 (83%)** | **78 (90%)** | **20** |
 
 - **Estabilidade:** P4 no Sonnet repetido deu a mesma decisão de remover ou manter em 152 dos 153 pares.
-- **Opus:** não supera o Sonnet em nenhuma versão.
+- **Opus:** não supera o Sonnet em nenhuma versão. Na P4 os dois empatam: o Opus mantém 1 colidência a mais e tira 1 a 2 ruídos a menos, custando o dobro.
 
 ### P4 Sonnet 5.6 por faixa de prioridade
 
