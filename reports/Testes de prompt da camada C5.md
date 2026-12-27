@@ -130,3 +130,34 @@ Escala: 1.200 marcas vigiadas contra uma RPI geraram de 6,8 mil alertas (com afi
 
 - No Sonnet 5.6, o raciocínio do modelo não pode ser desligado e conta no `max_tokens`. O valor atual (200 + 120 por par) cortaria a resposta: é preciso subir o limite e usar esforço baixo.
 - O campo "analise" é novo no JSON. O executor precisa aceitá-lo, ou ignorá-lo.
+
+## Triagem para reduzir o custo da IA (proposta, dez/2026)
+
+**Medições:**
+- **Carteira:** 1.000 marcas sorteadas da RPI 2919 contra a RPI 2920, com a afinidade por mercado ligada. Gerou 5.614 alertas.
+- **"Alto" do algoritmo não é certeza.** O nível ALTA com classificação ALTA:
+  - reúne 12,5% dos alertas reais (703);
+  - reúne 51% do gold set (191 de 373);
+  - numa amostra de 40 alertas reais ALTA/ALTA conferida à mão, só 3 a 5 parecem colidência, e vários são do mesmo titular.
+  - Mandar o ALTA direto ao relatório, sem IA, poria uns 35 mil alertas quase todos ruído por RPI numa carteira de 50 mil.
+- **Nome idêntico na mesma classe** é raríssimo nos alertas reais: 0 de 5.614. Não serve como faixa "direto ao relatório".
+- **Mesmo titular nos dois lados:** 2,6% dos alertas. É a própria marca do cliente, não colidência.
+- **Pares de nomes repetidos:** com o mesmo par de nomes em classes diferentes, há 4.400 pares únicos em 5.468 alertas. Julgar cada par uma vez economiza cerca de 20%.
+
+**Cascata Haiku → Sonnet,** simulada com as respostas P5T já gravadas:
+- O Haiku julga tudo. O que ele classifica como NENHUMA sai, e o resto vai ao Sonnet.
+
+| Configuração | Conjunto de teste (66 colidem / 87 não) | Alertas reais (2 / 58) | Vão ao Sonnet (dos reais) |
+|---|---|---|---|
+| Só Sonnet | mantém 62, tira 72 | mantém 2, tira 56 | 100% |
+| Só Haiku | mantém 63, tira 61 | mantém 2, tira 48 | 0% |
+| Cascata | mantém 60, tira 73 | mantém 2, tira 56 | 20% |
+
+- A cascata perde 2 casos fracos que o Sonnet tinha como BAIXA: KMEY × KEMEI e SERVTEC × SERVTEC HR.
+- A amostra real é pequena (60 pares) e precisa ser confirmada com uma amostra maior.
+
+**Custo estimado para 50 mil clientes:**
+- São cerca de 280 mil alertas por RPI. Tirando o mesmo titular e os pares repetidos, sobram cerca de 218 mil julgamentos.
+- O Haiku julga tudo por cerca de US$ 28.
+- O Sonnet julga os 20% que sobram por cerca de US$ 113.
+- Total de cerca de US$ 140 por RPI, ou cerca de US$ 70 com Batch API (cerca de US$ 3,7 mil por ano). Só com o Sonnet em Batch seriam cerca de US$ 360 por RPI (US$ 19 mil por ano).
