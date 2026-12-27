@@ -161,3 +161,30 @@ Escala: 1.200 marcas vigiadas contra uma RPI geraram de 6,8 mil alertas (com afi
 - O Haiku julga tudo por cerca de US$ 28.
 - O Sonnet julga os 20% que sobram por cerca de US$ 113.
 - Total de cerca de US$ 140 por RPI, ou cerca de US$ 70 com Batch API (cerca de US$ 3,7 mil por ano). Só com o Sonnet em Batch seriam cerca de US$ 360 por RPI (US$ 19 mil por ano).
+
+### Onde usar a IA: faixas do algoritmo × colidências reais (dez/2026)
+
+**Como foi medido:**
+- 1.000 marcas sorteadas contra a RPI 2920, com a afinidade por mercado desligada.
+- Os pares de mesmo titular foram tirados antes: sobraram 9.866 alertas.
+- Isso foi comparado com as 373 colidências do gold set, todas detectadas pelo algoritmo.
+- A precisão foi estimada supondo que 3% dos alertas reais sejam colidência.
+
+| Faixa | % dos alertas | % das colidências do gold | Precisão estimada |
+|---|---|---|---|
+| Faixas sem nenhuma colidência no gold (15 combinações) | 8% | 0% | ~0% |
+| Classificação ALTA | 12% | 55% | ~14% |
+| Demais (MEDIA/BAIXA nos níveis ALTA, MEDIA e VIGIAR) | 80% | 45% | 1 a 4% |
+
+**Proposta:**
+1. Descartar sem IA as faixas sem colidência. Confirmar antes com uma amostra maior: nas faixas pequenas, ter zero colidências no gold prova pouco.
+2. Mandar ao Sonnet a faixa ALTA: tem pouco volume e metade das colidências.
+3. Mandar ao Haiku o volume do meio, e ao Sonnet só o que o Haiku mantiver.
+
+**Custo estimado por RPI com 50 mil clientes,** em Batch e julgando cada par de nomes uma vez:
+
+| Opção | Afinidade por mercado desligada | Afinidade por mercado ligada |
+|---|---|---|
+| Sonnet em tudo | ~US$ 510 | ~US$ 285 |
+| Faixas: Sonnet no ALTA, Haiku e depois Sonnet no meio | ~US$ 165 | ~US$ 90 |
+| Mais econômica: Sonnet no ALTA e só Haiku no meio | ~US$ 85 | ~US$ 46 |
