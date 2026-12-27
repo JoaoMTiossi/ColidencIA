@@ -77,6 +77,38 @@ São conflitos de política, não erros de leitura:
   - MAG EXPECTOR × MAG-3 COMPLEX.
   - REUMAPLUS × REUMALAN.
 
+## Políticas para os 11 casos (P4 × P5M × P5F × P5T)
+
+Os mesmos 153 pares, com três variações da P4. Os textos estão em `reports/prompts_c5/`.
+
+- **P4:** remove os 11 casos, como hoje.
+- **P5M:** nome distintivo idêntico ou de mesma pronúncia em mercados sem relação vira BAIXA.
+- **P5F:** termo laudatório, desgastado ou radical evocativo como destaque das duas marcas, no mesmo mercado ou em mercados próximos, vira BAIXA. O nome genérico do produto continua levando a NENHUMA.
+- **P5T:** as duas regras juntas.
+
+Cada célula mostra quantos pares colidem e quantos não colidem naquela faixa (colidem / não colidem).
+
+| Prompt e modelo | ALTA/MEDIA | BAIXA | NENHUMA (removidos) | Colidências mantidas | Ruído tirado |
+|---|---|---|---|---|---|
+| P4 Haiku | 47 / 8 | 8 / 14 | 11 / 65 | 55 (83%) | 65 (75%) |
+| P5M Haiku | 46 / 12 | 16 / 15 | 4 / 60 | 62 (94%) | 60 (69%) |
+| P5F Haiku | 47 / 7 | 8 / 14 | 11 / 66 | 55 (83%) | 66 (76%) |
+| P5T Haiku | 44 / 10 | 19 / 16 | 3 / 61 | 63 (95%) | 61 (70%) |
+| P4 Sonnet | 34 / 7 | 21 / 3 | 11 / 77 | 55 (83%) | 77 (89%) |
+| P5M Sonnet | 34 / 7 | 25 / 6 | 7 / 74 | 59 (89%) | 74 (85%) |
+| P5F Sonnet | 37 / 7 | 21 / 7 | 8 / 73 | 58 (88%) | 73 (84%) |
+| **P5T Sonnet** | **35 / 7** | **27 / 8** | **4 / 72** | **62 (94%)** | **72 (83%)** |
+| P4 Opus | 35 / 5 | 21 / 6 | 10 / 76 | 56 (85%) | 76 (87%) |
+| P5M Opus | 34 / 6 | 25 / 8 | 7 / 73 | 59 (89%) | 73 (84%) |
+| P5F Opus | 34 / 6 | 23 / 11 | 9 / 70 | 57 (86%) | 70 (80%) |
+| P5T Opus | 35 / 6 | 27 / 12 | 4 / 69 | 62 (94%) | 69 (79%) |
+
+**Leitura:**
+- No Sonnet, P5T salva 7 colidências a mais que a P4 e põe só 5 ruídos a mais na faixa BAIXA. A faixa principal (ALTA/MEDIA) fica igual, com 35 que colidem e 7 que não colidem.
+- As 4 colidências que P5T Sonnet ainda remove são +COR × KOR, KATHARINA × KARINA CERÂMICA, INOVA PINTURAS × INOVA RALOS e NUTRALLE × DR NUTRA ONE.
+- No Haiku, P5T mantém 95% das colidências, mas põe 10 ruídos na faixa principal e tira só 70% do ruído.
+- O Opus não ganha do Sonnet em nenhuma política.
+
 ## Custo estimado
 
 Os tokens foram estimados pelo tamanho do texto: cerca de 8.300 tokens de entrada e 3.500 de saída por lote de 20 pares, já contando o raciocínio do modelo.
